@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="#">Protected Page</a>
+</nav>
+
+<div>
+    <h4>This page is only visible to logged in users ! <!-- {{mailuser}} --></h4>
+    
+    <a href='/logout'>Log out</a>
+</div>
+<h1>Salut, {{mailuser}}!</h1>
+<p>Ai vizitat această pagină de {{views}} ori în această sesiune.</p>
+<p>Gen preferat salvat în cookie: {{genre}}</p>
+
+<h3>Catalog Filme:</h3>
+<ul>
+  {{#each movies}}
+    <li>
+        <strong>{{this.titlu}}</strong> - {{this.regizor}} 
+        <a href="/film/{{this.id}}">Vezi detalii</a>
+    </li>
+  {{/each}}
+</ul>
+
+{{#if selectedMovie}}
+  <div style="background: #eee; padding: 10px; margin-top: 20px;">
+    <h4>Detalii selectate:</h4>
+    <p>Titlu: {{selectedMovie.titlu}} ({{selectedMovie.an}})</p>
+  </div>
+{{/if}}
+
+<hr>
+<a href="/logout">Logout</a>
